@@ -16,23 +16,34 @@ namespace bb
     */
    StateMenu::StateMenu(StateStack* stack) : State(stack)
    {
+      m_title.setFont(Context::get()->resources.getFont(FontID::PIXEL));
+      m_title.setString("Penguin Blaster");
+      m_title.setCharacterSize(36);
+      m_title.setFillColor(sf::Color::Cyan);
+
+      sf::FloatRect title_bounds = m_title.getLocalBounds();
+      m_title.setOrigin(
+         title_bounds.left + title_bounds.width / 2.f,
+         title_bounds.top + title_bounds.height / 2.f
+      );
+      m_title.setPosition(240.f, 60.f);
+
       // place menu items
-      m_items.push_back(MenuItem(sf::Vector2f(160.f, 64.f), "2 PLAYERS",
+      m_items.push_back(MenuItem(sf::Vector2f(160.f, 128.f), "2 PLAYERS",
          Context::get()->resources.getFont(FontID::PIXEL)));
 
-      m_items.push_back(MenuItem(sf::Vector2f(160.f, 128.f), "3 PLAYERS",
+      m_items.push_back(MenuItem(sf::Vector2f(160.f, 192.f), "3 PLAYERS",
          Context::get()->resources.getFont(FontID::PIXEL)));
 
-      m_items.push_back(MenuItem(sf::Vector2f(160.f, 192.f), "4 PLAYERS",
+      m_items.push_back(MenuItem(sf::Vector2f(160.f, 256.f), "4 PLAYERS",
          Context::get()->resources.getFont(FontID::PIXEL)));
 
-      m_items.push_back(MenuItem(sf::Vector2f(192.f, 256.f), "GUIDE",
+      m_items.push_back(MenuItem(sf::Vector2f(192.f, 320.f), "GUIDE",
          Context::get()->resources.getFont(FontID::PIXEL)));
 
-      m_items.push_back(MenuItem(sf::Vector2f(200.f, 320.f), "QUIT",
+      m_items.push_back(MenuItem(sf::Vector2f(200.f, 384.f), "QUIT",
          Context::get()->resources.getFont(FontID::PIXEL)));
 
-      // set the current item as the first (top)
       updateSelected(0);
    }
 
@@ -46,6 +57,8 @@ namespace bb
     */
    void StateMenu::draw(sf::RenderTarget& target, sf::RenderStates states) const
    {
+      target.draw(m_title);
+      
       for (const auto& item : m_items)
       {
          target.draw(item);

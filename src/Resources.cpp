@@ -7,7 +7,7 @@
 
 namespace bb
 {
-   constexpr const char* DATA = "data/";
+   constexpr const char* DATA = "../../../data/";
 
    /**
     * @brief Resources constructor.

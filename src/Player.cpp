@@ -283,12 +283,15 @@ namespace bb
       for (auto upgrade_it = m_game.m_upgrades.begin(); upgrade_it != m_game.m_upgrades.end();)
       {
          // check if the upgrade has been collected
-         if (upgrade_it->get()->checkCollision(sf::FloatRect()))
+         if (upgrade_it->get()->checkCollision(getCollisionRect()))
          {
             // play a sound and, depending on the upgrade, increase player stats
             m_game.playSound(SoundID::UPGRADE);
             switch (upgrade_it->get()->getType())
             {
+            case UpgradeType::ADDITIONAL_BOMB:
+               ++m_bombs;
+               break;
             case UpgradeType::BOMB_TYPE:
                m_bomb_type = (BombType)std::min((int)m_bomb_type + 1, 3);
                break;

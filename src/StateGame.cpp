@@ -293,7 +293,7 @@ namespace bb
             explosion_position.y -= 11;
             addExplosion(bomb_it->get()->getType(), explosion_position.x, explosion_position.y);
             auto& bomb_owner = m_players[bomb_it->get()->getPlayerId()];
-            bomb_owner->setBombs(bomb_owner->getBombs());
+            bomb_owner->setBombs(bomb_owner->getBombs() + 1);
             bomb_it = m_bombs.erase(bomb_it);
          }
          else
@@ -341,7 +341,7 @@ namespace bb
                // if the block is wooden and collides with the explosion
                // another polymorphism: checkCollision expects shared_ptr<Collisionable>
                // and we pass shared_ptr<Block>
-               if (block_it->get()->getType() == BlockType::Woody)
+               if (block_it->get()->getType() == BlockType::Woody && explosion->checkCollision(*block_it))
                {
                   // add the destruction animation at position offset by -16,-16
                   sf::Vector2f destruction_position = block_it->get()->getPosition();
@@ -351,7 +351,12 @@ namespace bb
                   
                   // at this point also create an upgrade that the player can pick up
                   int random_number = std::rand() % 100;
-                  if (random_number < 30) // 15% chance for bomb type upgrade
+                  if (random_number < 15)
+                  {
+                     addUpgrade(UpgradeType::ADDITIONAL_BOMB,
+                        block_it->get()->getPosition().x, block_it->get()->getPosition().y);
+                  }
+                  else if (random_number < 30) // 15% chance for bomb type upgrade
                   {
                      addUpgrade(UpgradeType::BOMB_TYPE,
                         block_it->get()->getPosition().x, block_it->get()->getPosition().y);

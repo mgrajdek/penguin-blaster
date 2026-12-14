@@ -32,5 +32,6 @@ namespace bb
 
       int m_selected = 0;
       std::vector<MenuItem> m_items;
+      sf::Text m_title;
    };
 }
